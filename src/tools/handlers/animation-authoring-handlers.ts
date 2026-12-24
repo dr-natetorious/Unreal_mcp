@@ -994,8 +994,8 @@ export async function handleAnimationAuthoringTools(
 
   case 'add_state_machine': {
     const params = normalizeArgs(args, [
-      { key: 'blueprintPath', required: true },
-      { key: 'stateMachineName', required: true },
+      { key: 'blueprintPath', required: true, aliases: ['animPath'] },
+      { key: 'stateMachineName', required: true, aliases: ['machineName', 'name'] },
       { key: 'save', default: true },
     ]);
 
@@ -1023,10 +1023,10 @@ export async function handleAnimationAuthoringTools(
 
   case 'add_state': {
     const params = normalizeArgs(args, [
-      { key: 'blueprintPath', required: true },
-      { key: 'stateMachineName', required: true },
-      { key: 'stateName', required: true },
-      { key: 'animationPath' },
+      { key: 'blueprintPath', required: true, aliases: ['animPath'] },
+      { key: 'stateMachineName', required: true, aliases: ['machineName'] },
+      { key: 'stateName', required: true, aliases: ['name'] },
+      { key: 'animationPath', aliases: ['animSequencePath', 'animAssetPath'] },
       { key: 'isEntryState', default: false },
       { key: 'save', default: true },
     ]);
@@ -1065,8 +1065,8 @@ export async function handleAnimationAuthoringTools(
 
   case 'add_transition': {
     const params = normalizeArgs(args, [
-      { key: 'blueprintPath', required: true },
-      { key: 'stateMachineName', required: true },
+      { key: 'blueprintPath', required: true, aliases: ['animPath'] },
+      { key: 'stateMachineName', required: true, aliases: ['machineName'] },
       { key: 'fromState', required: true },
       { key: 'toState', required: true },
       { key: 'save', default: true },
@@ -1100,8 +1100,8 @@ export async function handleAnimationAuthoringTools(
 
   case 'set_transition_rules': {
     const params = normalizeArgs(args, [
-      { key: 'blueprintPath', required: true },
-      { key: 'stateMachineName', required: true },
+      { key: 'blueprintPath', required: true, aliases: ['animPath'] },
+      { key: 'stateMachineName', required: true, aliases: ['machineName'] },
       { key: 'fromState', required: true },
       { key: 'toState', required: true },
       { key: 'blendTime', default: 0.2 },
